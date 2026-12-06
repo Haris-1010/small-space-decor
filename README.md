@@ -1,6 +1,6 @@
 # Cozy Nest — small space decor blog
 
-Astro 7 + Keystatic (admin portal) + Vercel. Niche: small space home decor (US/UK/EU audience, Pinterest + Google traffic, AdSense → Mediavine).
+Astro 7 + Keystatic (admin portal) + Netlify. Niche: small space home decor (US/UK/EU audience, Pinterest + Google traffic, AdSense → Mediavine).
 
 ## Run locally
 
@@ -18,21 +18,22 @@ npm run dev
 2. Fill title, meta description, category, cover image (1200×800) and Pinterest image (1000×1500).
 3. Write the article and click **Save**.
    - Locally: the `.mdoc` file is created in `src/content/posts/`; commit and push.
-   - On the live site: Keystatic commits straight to GitHub and Vercel rebuilds in ~1 minute.
+   - On the live site: Keystatic commits straight to GitHub and Netlify rebuilds in ~1 minute.
 
-## Deploy on Vercel (free)
+## Deploy on Netlify (free, ads allowed)
 
-1. vercel.com → sign in with GitHub → **Add New → Project** → import this repo.
-2. Framework is detected as Astro. Click **Deploy**.
-3. Settings → Environment Variables:
-   - `SITE_URL` = your live URL (e.g. `https://small-space-decor.vercel.app`, later your domain)
+1. Netlify → Add new site → Import from GitHub → pick this repo. `netlify.toml` already has the build settings.
+2. Site settings → Environment variables:
+   - `SITE_URL` = your live URL (later your own domain)
    - `PUBLIC_GITHUB_REPO` = `owner/repo` of this repo
+
+(Vercel also works — the config switches adapter automatically — but Vercel's free Hobby plan does not allow ads/affiliate sites.)
 
 ## Enable the live admin (Keystatic GitHub mode) — one time
 
 1. Create `.env` with `PUBLIC_KEYSTATIC_STORAGE=github` and `PUBLIC_GITHUB_REPO=OWNER/REPO`, run `npm run dev`, open http://localhost:4321/keystatic.
 2. Keystatic shows a **Create GitHub App** button. Follow it; it writes the 4 values below into `.env`.
-3. Copy these into Vercel → Environment Variables, then redeploy:
+3. Copy these into Netlify → Environment variables, then redeploy:
    - `KEYSTATIC_GITHUB_CLIENT_ID`
    - `KEYSTATIC_GITHUB_CLIENT_SECRET`
    - `KEYSTATIC_SECRET`
@@ -44,11 +45,11 @@ Writers need GitHub accounts with write access to the repo.
 
 ## Custom domain
 
-Vercel → Project → Settings → Domains → add your domain, then update `SITE_URL` and the GitHub App callback URL.
+Netlify → Domain management → add your domain, then update `SITE_URL` and the GitHub App callback URL.
 
 ## AdSense
 
-After approval set `PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXX` in Vercel and redeploy. Ad slots appear automatically (home page and in articles). Add `public/ads.txt` with the line Google gives you.
+After approval set `PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXX` in Netlify and redeploy. Ad slots appear automatically (home page and in articles). Add `public/ads.txt` with the line Google gives you.
 
 ## Pinterest
 
