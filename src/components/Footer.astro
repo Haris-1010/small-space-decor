@@ -1,21 +1,30 @@
 ---
 import settings from '../content/settings.json';
+import { CATEGORIES } from '../categories';
 const year = new Date().getFullYear();
+const [first, ...rest] = settings.siteName.split(' ');
 ---
 <footer class="site-footer">
   <div class="container cols">
     <div>
-      <strong style="font-family: var(--serif); font-size: 22px; color: #fff;">{settings.siteName}</strong>
-      <p style="margin: 6px 0 0; max-width: 360px;">{settings.tagline}</p>
+      <a href="/" class="logo">{first}{rest.length > 0 && <em> {rest.join(' ')}</em>}</a>
+      <p style="margin: 14px 0 0; max-width: 380px;">{settings.tagline}. Real-life ideas for apartments, studios and small homes — styled on a budget.</p>
     </div>
-    <div class="links">
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-      <a href="/privacy-policy/">Privacy Policy</a>
-      <a href="/disclaimer/">Disclaimer</a>
-      <a href="/terms/">Terms</a>
-      {settings.pinterestUrl && <a href={settings.pinterestUrl} rel="noopener" target="_blank">Pinterest</a>}
+    <div>
+      <h4>Explore</h4>
+      <ul>{CATEGORIES.map((c) => <li><a href={`/category/${c.slug}/`}>{c.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h4>About</h4>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        {settings.pinterestUrl && <li><a href={settings.pinterestUrl} rel="noopener" target="_blank">Pinterest</a></li>}
+      </ul>
     </div>
   </div>
-  <div class="container" style="margin-top: 24px; font-size: 13px; opacity: .7;">© {year} {settings.siteName}. All rights reserved.</div>
+  <div class="container bottom">© {year} {settings.siteName}. Made with love for small spaces.</div>
 </footer>

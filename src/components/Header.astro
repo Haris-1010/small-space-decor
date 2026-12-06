@@ -3,13 +3,14 @@ import settings from '../content/settings.json';
 import { CATEGORIES } from '../categories';
 const [first, ...rest] = settings.siteName.split(' ');
 ---
+<div class="topbar">✿ Fresh small-space decor ideas every week — <a href={settings.pinterestUrl} target="_blank" rel="noopener">follow us on Pinterest</a></div>
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="logo">{first}{rest.length > 0 && <span> {rest.join(' ')}</span>}</a>
-    <button class="menu-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
-    <nav class="nav">
-      {CATEGORIES.slice(0, 5).map((c) => <a href={`/category/${c.slug}/`}>{c.name}</a>)}
-      <a href="/blog/">All Ideas</a>
+    <a href="/" class="logo" aria-label={`${settings.siteName} home`}>{first}{rest.length > 0 && <em> {rest.join(' ')}</em>}</a>
+    <button class="menu-toggle" aria-label="Open menu" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+    <nav class="nav" aria-label="Main">
+      {CATEGORIES.slice(0, 4).map((c) => <a href={`/category/${c.slug}/`}>{c.name}</a>)}
+      <a href="/blog/" class="pill">All ideas</a>
     </nav>
   </div>
 </header>

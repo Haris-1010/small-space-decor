@@ -18,7 +18,7 @@ interface Props {
 const { title, description, image, type = 'website', publishedDate, updatedDate, author, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title === settings.siteName ? title : `${title} | ${settings.siteName}`;
-const ogImage = image ? new URL(image, Astro.site).href : new URL('/og-default.png', Astro.site).href;
+const ogImage = image ? (image.startsWith('http') ? image : new URL(image, Astro.site).href) : new URL('/og-default.png', Astro.site).href;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 
 const jsonLd =
@@ -64,11 +64,11 @@ const jsonLd =
     <!-- Paste your Pinterest site-verification meta tag here after claiming the site -->
     <!-- <meta name="p:domain_verify" content="XXXXXXXX" /> -->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://images.pexels.com" />
+    <meta name="theme-color" content="#fbf7f2" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
 
     {adsenseClient && (
       <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous" />

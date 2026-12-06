@@ -49,6 +49,10 @@ export default config({
           directory: 'public/images/posts',
           publicPath: '/images/posts/',
         }),
+        coverImageUrl: fields.text({
+          label: 'Cover image URL (optional)',
+          description: 'Use instead of uploading: a full image URL or a Pexels photo id, e.g. 5490384',
+        }),
         coverAlt: fields.text({ label: 'Cover image alt text' }),
         pinImage: fields.image({
           label: 'Pinterest image (tall, 1000×1500)',
@@ -60,6 +64,13 @@ export default config({
           label: 'Tags / keywords',
           itemLabel: (p) => p.value,
         }),
+        faq: fields.array(
+          fields.object({
+            question: fields.text({ label: 'Question' }),
+            answer: fields.text({ label: 'Answer', multiline: true }),
+          }),
+          { label: 'FAQ (shows on page + Google rich results)', itemLabel: (p) => p.fields.question.value || 'Question' },
+        ),
         featured: fields.checkbox({ label: 'Feature on home page', defaultValue: false }),
         draft: fields.checkbox({ label: 'Draft (hidden from site)', defaultValue: false }),
         content: fields.markdoc({

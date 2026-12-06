@@ -5,39 +5,83 @@ import AdSlot from '../components/AdSlot.astro';
 import settings from '../content/settings.json';
 import { CATEGORIES } from '../categories';
 import { getPublishedPosts } from '../lib/posts';
+import { px, HERO_PHOTO, CATEGORY_PHOTOS } from '../lib/photos';
 
 const posts = await getPublishedPosts();
-const featured = posts.filter((p) => p.data.featured).slice(0, 3);
-const latest = posts.slice(0, 12);
+const featured = posts.filter((p) => p.data.featured);
+const [lead, ...side] = (featured.length ? featured : posts).slice(0, 3);
+const shownIds = new Set([lead, ...side].filter(Boolean).map((p) => p.id));
+const latest = posts.filter((p) => !shownIds.has(p.id)).slice(0, 9);
 ---
-<Base title={settings.siteName} description={settings.tagline}>
-  <section class="hero container">
-    <div class="eyebrow">Small space living</div>
-    <h1>{settings.tagline}</h1>
-    <p>Practical decor, layout and storage ideas for apartments, studios and small homes — styled on a real-life budget.</p>
-    <div class="chips">
-      {CATEGORIES.map((c) => <a class="chip" href={`/category/${c.slug}/`}>{c.name}</a>)}
+<Base title={`${settings.siteName} — Small Space Decor Ideas for Apartments & Tiny Homes`} description="Small space decor ideas, apartment styling, storage hacks and cozy room inspiration that make tiny homes feel bigger — on a real-life budget.">
+  <section class="hero">
+    <img class="bg" src={px(HERO_PHOTO, 2000)} alt="Cozy small living room with a velvet sofa and warm decor" fetchpriority="high" />
+    <div class="inner">
+      <span class="hand">little homes, big heart</span>
+      <h1>Small space decor ideas that make tiny homes feel <em>wonderfully big</em></h1>
+      <p>Cozy bedrooms, clever kitchens, studio layouts and storage hacks — real ideas for apartments and small homes, styled on a real-life budget.</p>
+      <div class="actions">
+        <a class="btn" href="/blog/">Explore all ideas →</a>
+        <a class="btn ghost" href={settings.pinterestUrl} target="_blank" rel="noopener">Follow on Pinterest</a>
+      </div>
     </div>
   </section>
 
   <div class="container">
-    {featured.length > 0 && (
-      <>
-        <h2 class="section-title">Editor's picks</h2>
-        <div class="grid">{featured.map((post) => <PostCard post={post} />)}</div>
-      </>
+    <section class="section">
+      <div class="section-head">
+        <div><span class="hand">start here</span><h2>Browse by room</h2></div>
+      </div>
+      <div class="tiles">
+        {CATEGORIES.map((c) => (
+          <a class="tile" href={`/category/${c.slug}/`}>
+            <img src={px(CATEGORY_PHOTOS[c.slug], 600)} alt={`${c.name} for small spaces`} loading="lazy" width="450" height="600" />
+            <span>{c.name}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {lead && (
+      <section class="section">
+        <div class="section-head">
+          <div><span class="hand">editor's picks</span><h2>Most-loved ideas this week</h2></div>
+          <a href="/blog/">See everything →</a>
+        </div>
+        <div class="featured">
+          <PostCard post={lead} size="big" />
+          <div class="side">{side.map((p) => <PostCard post={p} />)}</div>
+        </div>
+      </section>
     )}
 
     <AdSlot />
 
-    <h2 class="section-title">Latest ideas</h2>
-    <div class="grid">{latest.map((post) => <PostCard post={post} />)}</div>
-    <p style="text-align:center; margin-top: 32px;"><a class="btn" href="/blog/">See all ideas</a></p>
+    {latest.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <div><span class="hand">fresh from the blog</span><h2>Latest small space ideas</h2></div>
+        </div>
+        <div class="grid">{latest.map((post) => <PostCard post={post} />)}</div>
+      </section>
+    )}
+  </div>
 
-    <div class="newsletter">
-      <h2>Save ideas for later</h2>
-      <p>Follow us on Pinterest for fresh small-space inspiration every day.</p>
-      <a class="btn" href={settings.pinterestUrl} target="_blank" rel="noopener">Follow on Pinterest</a>
+  <section class="band">
+    <div class="container">
+      <blockquote>“A small home isn't a compromise — it's an invitation to keep only what you love.”</blockquote>
     </div>
+  </section>
+
+  <div class="container">
+    <section class="cta">
+      <img src={px(5490384, 1000)} alt="Light cozy bedroom with a round side table and lamp" loading="lazy" />
+      <div class="txt">
+        <span class="hand">save the inspiration</span>
+        <h2>Pin your favourite ideas for later</h2>
+        <p>We share new small-space boards every day — bedrooms, kitchens, studio layouts and seasonal decor.</p>
+        <a class="btn" href={settings.pinterestUrl} target="_blank" rel="noopener">Follow us on Pinterest</a>
+      </div>
+    </section>
   </div>
 </Base>

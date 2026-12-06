@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import { CATEGORIES } from '../../categories';
 import { getPublishedPosts } from '../../lib/posts';
+import { px, CATEGORY_PHOTOS } from '../../lib/photos';
 
 export function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
@@ -10,11 +11,16 @@ export function getStaticPaths() {
 const { category } = Astro.props;
 const posts = (await getPublishedPosts()).filter((p) => p.data.category === category.slug);
 ---
-<Base title={category.name} description={`${category.blurb} Browse all ${category.name.toLowerCase()} on the blog.`}>
-  <div class="container page">
-    <div class="eyebrow">Category</div>
-    <h1>{category.name}</h1>
-    <p style="color: var(--muted)">{category.blurb}</p>
-    {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p>New ideas coming soon.</p>}
+<Base title={`${category.name} for Small Spaces`} description={`${category.blurb} Browse our best ${category.name.toLowerCase()} for apartments and small homes.`} image={px(CATEGORY_PHOTOS[category.slug], 1200)}>
+  <section class="hero" style="min-height: 46vh;">
+    <img class="bg" src={px(CATEGORY_PHOTOS[category.slug], 1800)} alt={category.name} />
+    <div class="inner" style="padding-bottom: 46px;">
+      <span class="hand">category</span>
+      <h1 style="font-size: clamp(36px, 5vw, 60px);">{category.name}</h1>
+      <p>{category.blurb}</p>
+    </div>
+  </section>
+  <div class="container section">
+    {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p style="text-align:center">New ideas are on their way — check back soon.</p>}
   </div>
 </Base>

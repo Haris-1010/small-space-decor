@@ -1,18 +1,24 @@
 ---
 import { categoryBySlug } from '../categories';
-interface Props { post: any; }
-const { post } = Astro.props;
+import { coverSrc } from '../lib/photos';
+import { readingTime } from '../lib/posts';
+interface Props { post: any; size?: 'big' | 'normal'; }
+const { post, size = 'normal' } = Astro.props;
 const cat = categoryBySlug(post.data.category);
+const img = coverSrc(post.data.coverImage || post.data.coverImageUrl, size === 'big' ? 1400 : 800);
 ---
-<article class="card">
+<article class:list={['card', { big: size === 'big' }]}>
   <a href={`/blog/${post.id}/`}>
-    {post.data.coverImage ? (
-      <img class="thumb" src={post.data.coverImage} alt={post.data.coverAlt || post.data.title} loading="lazy" width="600" height="400" />
-    ) : (
-      <div class="placeholder" style={`background: linear-gradient(135deg, ${cat.color}, #e9dccf);`}>{cat.name}</div>
-    )}
+    <div class="media">
+      {img ? (
+        <img src={img} alt={post.data.coverAlt || post.data.title} loading="lazy" width="800" height="600"
+          onerror="this.style.display='none'" />
+      ) : (
+        <div class="placeholder" style={`background: linear-gradient(135deg, ${cat.color}, #e9dccf);`}>{cat.name}</div>
+      )}
+    </div>
     <div class="body">
-      <div class="eyebrow">{cat.name}</div>
+      <div class="meta-row"><span class="cat-pill">{cat.name}</span><span>{readingTime(post.body)} min read</span></div>
       <h3>{post.data.title}</h3>
       <p>{post.data.description}</p>
     </div>
