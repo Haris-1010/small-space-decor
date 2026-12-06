@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import settings from '../content/settings.json';
+import { CATEGORIES } from '../categories';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const featured = posts.filter((p) => p.data.featured).slice(0, 3);
+const latest = posts.slice(0, 12);
+---
+<Base title={settings.siteName} description={settings.tagline}>
+  <section class="hero container">
+    <div class="eyebrow">Small space living</div>
+    <h1>{settings.tagline}</h1>
+    <p>Practical decor, layout and storage ideas for apartments, studios and small homes — styled on a real-life budget.</p>
+    <div class="chips">
+      {CATEGORIES.map((c) => <a class="chip" href={`/category/${c.slug}/`}>{c.name}</a>)}
+    </div>
+  </section>
+
+  <div class="container">
+    {featured.length > 0 && (
+      <>
+        <h2 class="section-title">Editor's picks</h2>
+        <div class="grid">{featured.map((post) => <PostCard post={post} />)}</div>
+      </>
+    )}
+
+    <AdSlot />
+
+    <h2 class="section-title">Latest ideas</h2>
+    <div class="grid">{latest.map((post) => <PostCard post={post} />)}</div>
+    <p style="text-align:center; margin-top: 32px;"><a class="btn" href="/blog/">See all ideas</a></p>
+
+    <div class="newsletter">
+      <h2>Save ideas for later</h2>
+      <p>Follow us on Pinterest for fresh small-space inspiration every day.</p>
+      <a class="btn" href={settings.pinterestUrl} target="_blank" rel="noopener">Follow on Pinterest</a>
+    </div>
+  </div>
+</Base>

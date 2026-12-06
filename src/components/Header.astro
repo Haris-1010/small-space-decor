@@ -1,0 +1,15 @@
+---
+import settings from '../content/settings.json';
+import { CATEGORIES } from '../categories';
+const [first, ...rest] = settings.siteName.split(' ');
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="logo">{first}{rest.length > 0 && <span> {rest.join(' ')}</span>}</a>
+    <button class="menu-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+    <nav class="nav">
+      {CATEGORIES.slice(0, 5).map((c) => <a href={`/category/${c.slug}/`}>{c.name}</a>)}
+      <a href="/blog/">All Ideas</a>
+    </nav>
+  </div>
+</header>

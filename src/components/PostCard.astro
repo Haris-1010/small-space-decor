@@ -1,0 +1,20 @@
+---
+import { categoryBySlug } from '../categories';
+interface Props { post: any; }
+const { post } = Astro.props;
+const cat = categoryBySlug(post.data.category);
+---
+<article class="card">
+  <a href={`/blog/${post.id}/`}>
+    {post.data.coverImage ? (
+      <img class="thumb" src={post.data.coverImage} alt={post.data.coverAlt || post.data.title} loading="lazy" width="600" height="400" />
+    ) : (
+      <div class="placeholder" style={`background: linear-gradient(135deg, ${cat.color}, #e9dccf);`}>{cat.name}</div>
+    )}
+    <div class="body">
+      <div class="eyebrow">{cat.name}</div>
+      <h3>{post.data.title}</h3>
+      <p>{post.data.description}</p>
+    </div>
+  </a>
+</article>

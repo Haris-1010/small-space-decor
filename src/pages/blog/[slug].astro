@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import PostCard from '../../components/PostCard.astro';
+import { categoryBySlug } from '../../categories';
+import { getPublishedPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const cat = categoryBySlug(post.data.category);
+const related = posts.filter((p) => p.id !== post.id && p.data.category === post.data.category).slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const pinMedia = post.data.pinImage ? new URL(post.data.pinImage, Astro.site).href : '';
+const pinHref = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(pageUrl)}&media=${encodeURIComponent(pinMedia)}&description=${encodeURIComponent(post.data.title)}`;
+---
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.pinImage || post.data.coverImage}
+  type="article"
+  publishedDate={post.data.publishedDate}
+  updatedDate={post.data.updatedDate}
+  author={post.data.author}
+>
+  <article>
+    <header class="narrow article-head">
+      <a class="eyebrow" href={`/category/${cat.slug}/`} style="text-decoration:none">{cat.name}</a>
+      <h1>{post.data.title}</h1>
+      <div class="meta">By {post.data.author} · {fmt(post.data.updatedDate ?? post.data.publishedDate)}</div>
+    </header>
+
+    <div class="narrow">
+      {post.data.coverImage && (
+        <img class="article-cover" src={post.data.coverImage} alt={post.data.coverAlt || post.data.title} width="1200" height="800" />
+      )}
+      <p class="disclosure">This post may contain affiliate links. If you buy through them we may earn a small commission at no extra cost to you. <a href="/disclaimer/">Learn more</a>.</p>
+
+      <AdSlot />
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {post.data.pinImage && (
+        <div class="pin-box">
+          <img src={post.data.pinImage} alt={`${post.data.title} - save to Pinterest`} width="1000" height="1500" loading="lazy" />
+          <a class="pin-btn" href={pinHref} target="_blank" rel="noopener">Save to Pinterest</a>
+        </div>
+      )}
+
+      <AdSlot />
+
+      {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((t) => <span>{t}</span>)}</div>}
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <div class="container">
+      <h2 class="section-title">More {cat.name.toLowerCase()}</h2>
+      <div class="grid">{related.map((p) => <PostCard post={p} />)}</div>
+    </div>
+  )}
+</Base>

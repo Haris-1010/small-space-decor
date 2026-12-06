@@ -1,0 +1,21 @@
+---
+import settings from '../content/settings.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <strong style="font-family: var(--serif); font-size: 22px; color: #fff;">{settings.siteName}</strong>
+      <p style="margin: 6px 0 0; max-width: 360px;">{settings.tagline}</p>
+    </div>
+    <div class="links">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="/terms/">Terms</a>
+      {settings.pinterestUrl && <a href={settings.pinterestUrl} rel="noopener" target="_blank">Pinterest</a>}
+    </div>
+  </div>
+  <div class="container" style="margin-top: 24px; font-size: 13px; opacity: .7;">© {year} {settings.siteName}. All rights reserved.</div>
+</footer>

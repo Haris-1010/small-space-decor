@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import settings from '../content/settings.json';
+---
+<Base title="Contact" description="Get in touch with the team.">
+  <div class="narrow page prose">
+    <h1>Contact</h1>
+    <p>Questions, feedback, collaboration or advertising enquiries — we read every message.</p>
+    <p>Email: <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a></p>
+    <p>We usually reply within 2–3 business days.</p>
+  </div>
+</Base>
