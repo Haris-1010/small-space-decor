@@ -6,7 +6,7 @@ import { CATEGORIES } from './src/categories';
 // and Vercel rebuilds the site automatically.
 // Set PUBLIC_KEYSTATIC_STORAGE=github in .env to run the one-time GitHub App setup locally.
 const useLocal = import.meta.env.DEV && import.meta.env.PUBLIC_KEYSTATIC_STORAGE !== 'github';
-const repo = (import.meta.env.PUBLIC_GITHUB_REPO || 'Haris-1010/cozy-nest-blog') as `${string}/${string}`;
+const repo = (import.meta.env.PUBLIC_GITHUB_REPO || 'Haris-1010/small-space-decor') as `${string}/${string}`;
 
 export default config({
   storage: useLocal ? { kind: 'local' } : { kind: 'github', repo },

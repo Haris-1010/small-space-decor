@@ -7,7 +7,7 @@ import keystatic from '@keystatic/astro';
 import vercel from '@astrojs/vercel';
 
 // Change SITE_URL in Vercel env vars once you buy your domain.
-const site = process.env.SITE_URL || 'https://cozy-nest-blog.vercel.app';
+const site = process.env.SITE_URL || 'https://small-space-decor.vercel.app';
 
 export default defineConfig({
   site,

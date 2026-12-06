@@ -25,7 +25,7 @@ npm run dev
 1. vercel.com → sign in with GitHub → **Add New → Project** → import this repo.
 2. Framework is detected as Astro. Click **Deploy**.
 3. Settings → Environment Variables:
-   - `SITE_URL` = your live URL (e.g. `https://cozy-nest-blog.vercel.app`, later your domain)
+   - `SITE_URL` = your live URL (e.g. `https://small-space-decor.vercel.app`, later your domain)
    - `PUBLIC_GITHUB_REPO` = `owner/repo` of this repo
 
 ## Enable the live admin (Keystatic GitHub mode) — one time
