@@ -5,9 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/photo-pins.mjs && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "pins": "node scripts/photo-pins.mjs"
   },
   "dependencies": {
     "@astrojs/markdoc": "^2.1.6",
@@ -24,5 +25,9 @@
     "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.64.3"
   }
 }
