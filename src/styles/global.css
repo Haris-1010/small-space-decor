@@ -1,10 +1,10 @@
-@import '@fontsource/playfair-display/400.css';
-@import '@fontsource/playfair-display/600.css';
-@import '@fontsource/playfair-display/700.css';
-@import '@fontsource/playfair-display/400-italic.css';
-@import '@fontsource/dm-sans/400.css';
-@import '@fontsource/dm-sans/500.css';
-@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/fraunces/400.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/fraunces/700.css';
+@import '@fontsource/fraunces/400-italic.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
 @import '@fontsource/caveat/600.css';
 
 :root {
@@ -13,7 +13,7 @@
   --blush: #f3e2d6;
   --surface: #ffffff;
   --ink: #2a2420;
-  --text: #3d3530;
+  --text: #332c27;
   --muted: #7a6d64;
   --line: #ece2d7;
   --accent: #b8674a;
@@ -23,8 +23,8 @@
   --radius: 20px;
   --max: 1200px;
   --read: 740px;
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --hand: 'Caveat', 'Segoe Script', cursive;
   --shadow: 0 18px 40px -18px rgba(74, 45, 25, .28);
 }
@@ -37,13 +37,14 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: 19px;
-  line-height: 1.8;
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent-dark); text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
-h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); line-height: 1.18; font-weight: 600; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); line-height: 1.2; font-weight: 600; letter-spacing: -0.005em; }
 .container { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
 .narrow { max-width: var(--read); margin: 0 auto; padding: 0 22px; }
 .hand { font-family: var(--hand); font-weight: 600; color: var(--accent); font-size: 1.45em; line-height: 1; }
@@ -122,7 +123,7 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); line-height: 1.18
 .card .body { padding: 22px 24px 26px; }
 .card h3 { font-size: 23px; margin: 10px 0 10px; }
 .card.big h3 { font-size: clamp(26px, 2.6vw, 34px); }
-.card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.card p { margin: 0; color: var(--muted); font-size: 16.5px; line-height: 1.65; }
 .card .meta-row { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
 .cat-pill { background: var(--blush); color: var(--accent-dark); padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .placeholder { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; font-family: var(--serif); font-size: 24px; }

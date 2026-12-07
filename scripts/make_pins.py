@@ -5,9 +5,9 @@ import re, glob, os, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 FD = 'node_modules/@fontsource'
-SERIF = f'{FD}/playfair-display/files/playfair-display-latin-700-normal.woff'
-SERIF_I = f'{FD}/playfair-display/files/playfair-display-latin-400-italic.woff'
-SANS = f'{FD}/dm-sans/files/dm-sans-latin-700-normal.woff'
+SERIF = f'{FD}/fraunces/files/fraunces-latin-700-normal.woff'
+SERIF_I = f'{FD}/fraunces/files/fraunces-latin-400-italic.woff'
+SANS = f'{FD}/nunito/files/nunito-latin-700-normal.woff'
 HAND = f'{FD}/caveat/files/caveat-latin-600-normal.woff'
 PALETTE = {'bedroom': '#e9d3c3', 'living-room': '#d9e0d0', 'kitchen': '#efdcc0',
            'apartment': '#d6dfe6', 'bathroom': '#e2d9e8', 'seasonal': '#ecd0cb'}
