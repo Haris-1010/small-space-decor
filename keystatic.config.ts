@@ -11,7 +11,7 @@ const repo = (import.meta.env.PUBLIC_GITHUB_REPO || 'Haris-1010/small-space-deco
 export default config({
   storage: useLocal ? { kind: 'local' } : { kind: 'github', repo },
   ui: {
-    brand: { name: 'Cozy Nest Admin' },
+    brand: { name: 'Roomlet Admin' },
     navigation: {
       Content: ['posts'],
       Settings: ['settings'],
@@ -43,7 +43,7 @@ export default config({
         }),
         publishedDate: fields.date({ label: 'Published date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
         updatedDate: fields.date({ label: 'Updated date (optional)' }),
-        author: fields.text({ label: 'Author', defaultValue: 'Cozy Nest Team' }),
+        author: fields.text({ label: 'Author', defaultValue: 'Roomlet Team' }),
         coverImage: fields.image({
           label: 'Cover image (landscape, 1200×800)',
           directory: 'public/images/posts',
@@ -88,7 +88,7 @@ export default config({
       path: 'src/content/settings',
       format: { data: 'json' },
       schema: {
-        siteName: fields.text({ label: 'Site name', defaultValue: 'Cozy Nest' }),
+        siteName: fields.text({ label: 'Site name', defaultValue: 'Roomlet' }),
         tagline: fields.text({ label: 'Tagline', defaultValue: 'Small space decor ideas that make tiny homes feel big' }),
         pinterestUrl: fields.url({ label: 'Pinterest profile URL' }),
         contactEmail: fields.text({ label: 'Contact email', defaultValue: 'hello@example.com' }),

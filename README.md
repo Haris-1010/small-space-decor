@@ -1,4 +1,4 @@
-# Cozy Nest — small space decor blog
+# Roomlet — small space decor blog
 
 Astro 7 + Keystatic (admin portal) + Netlify. Niche: small space home decor (US/UK/EU audience, Pinterest + Google traffic, AdSense → Mediavine).
 

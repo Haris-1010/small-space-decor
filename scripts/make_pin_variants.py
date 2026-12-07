@@ -39,7 +39,7 @@ def dark(title, cat, out, w=1000, h=1500):
     center(d, y + 40, 'renter-friendly  •  on a budget', F(SERIF_I, 40), (230, 215, 205))
     d.rounded_rectangle([w/2 - 260, h - 250, w/2 + 260, h - 168], 42, fill=CREAM)
     center(d, h - 230, 'SEE ALL THE IDEAS', F(SANS, 34), bg)
-    center(d, h - 130, 'Cozy Nest', F(SERIF_I, 44), CREAM)
+    center(d, h - 130, 'Roomlet', F(SERIF_I, 44), CREAM)
     img.save(out, optimize=True)
 
 def listpin(title, cat, ideas, out, w=1000, h=1500):
@@ -63,7 +63,7 @@ def listpin(title, cat, ideas, out, w=1000, h=1500):
         center(d, y + 10, f'+ {int(m.group(1)) - min(5, len(ideas))} more ideas inside', F(SERIF_I, 40), ACCENT)
     d.rounded_rectangle([w/2 - 250, h - 210, w/2 + 250, h - 130], 40, fill=INK)
     center(d, h - 190, 'READ THE FULL LIST', F(SANS, 32), (255, 255, 255))
-    center(d, h - 105, 'Cozy Nest', F(SERIF_I, 40), INK)
+    center(d, h - 105, 'Roomlet', F(SERIF_I, 40), INK)
     img.save(out, optimize=True)
 
 for path in sorted(glob.glob('src/content/posts/*.mdoc')):

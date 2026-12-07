@@ -1,12 +1,13 @@
 ---
 import settings from '../content/settings.json';
 import { CATEGORIES } from '../categories';
-const [first, ...rest] = settings.siteName.split(' ');
+const words = settings.siteName.split(' ');
+const [first, ...rest] = words.length > 1 ? words : [settings.siteName.slice(0, 4), settings.siteName.slice(4)];
 ---
 <div class="topbar">✿ Fresh small-space decor ideas every week — <a href={settings.pinterestUrl} target="_blank" rel="noopener">follow us on Pinterest</a></div>
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="logo" aria-label={`${settings.siteName} home`}>{first}{rest.length > 0 && <em> {rest.join(' ')}</em>}</a>
+    <a href="/" class="logo" aria-label={`${settings.siteName} home`}>{first}{rest.length > 0 && <em>{words.length > 1 ? ' ' : ''}{rest.join(' ')}</em>}</a>
     <button class="menu-toggle" aria-label="Open menu" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
     <nav class="nav" aria-label="Main">
       {CATEGORIES.slice(0, 4).map((c) => <a href={`/category/${c.slug}/`}>{c.name}</a>)}

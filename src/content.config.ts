@@ -10,7 +10,7 @@ const posts = defineCollection({
     category: z.string().default('bedroom'),
     publishedDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional().nullable(),
-    author: z.string().default('Cozy Nest Team'),
+    author: z.string().default('Roomlet Team'),
     coverImage: z.string().optional().nullable(),
     coverImageUrl: z.string().optional().nullable(),
     coverAlt: z.string().optional().nullable(),

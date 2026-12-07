@@ -38,7 +38,7 @@ def make(title, cat, out, w=1000, h=1500):
     fb = ImageFont.truetype(SANS, 32)
     d.rounded_rectangle([w/2 - 250, h - 260, w/2 + 250, h - 180], 40, fill=ACCENT)
     center(d, h - 240, 'READ ALL THE IDEAS', fb, (255, 255, 255))
-    center(d, h - 160, 'Cozy Nest', ImageFont.truetype(SERIF_I, 44), INK)
+    center(d, h - 160, 'Roomlet', ImageFont.truetype(SERIF_I, 44), INK)
     img.save(out, optimize=True)
 
 for path in glob.glob('src/content/posts/*.mdoc'):
@@ -53,6 +53,6 @@ for path in glob.glob('src/content/posts/*.mdoc'):
 og = Image.new('RGB', (1200, 630), CREAM); d = ImageDraw.Draw(og)
 d.rectangle([0, 0, 1200, 630], fill=(233, 211, 195)); d.rounded_rectangle([40, 40, 1160, 590], 30, fill=CREAM)
 center(d, 170, 'little homes, big heart', ImageFont.truetype(HAND, 60), ACCENT, 1200)
-center(d, 250, 'Cozy Nest', ImageFont.truetype(SERIF, 120), INK, 1200)
+center(d, 250, 'Roomlet', ImageFont.truetype(SERIF, 120), INK, 1200)
 center(d, 420, 'Small space decor ideas', ImageFont.truetype(SERIF_I, 44), (122, 109, 100), 1200)
 og.save('public/og-default.png', optimize=True)

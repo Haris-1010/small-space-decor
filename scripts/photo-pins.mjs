@@ -58,7 +58,7 @@ function design1(t, p) {
       h('div', { fontFamily: 'Fraunces', fontWeight: 700, fontSize: 70, color: INK, textAlign: 'center', lineHeight: 1.12, marginTop: 10, justifyContent: 'center' },
         num ? `${num} ${rest}` : rest),
       h('div', { width: 120, height: 4, background: ACCENT, marginTop: 28, marginBottom: 22 }),
-      h('div', { fontFamily: 'Nunito', fontWeight: 700, fontSize: 28, letterSpacing: 3, color: MUTED }, 'COZY NEST'),
+      h('div', { fontFamily: 'Nunito', fontWeight: 700, fontSize: 28, letterSpacing: 3, color: MUTED }, 'ROOMLET'),
     ),
   );
 }
@@ -73,7 +73,7 @@ function design2(t, p) {
     h('div', { position: 'absolute', left: 70, right: 70, bottom: 90, flexDirection: 'column' },
       num ? h('div', { fontFamily: 'Fraunces', fontWeight: 700, fontSize: 190, color: '#ffffff', lineHeight: 1 }, num) : null,
       h('div', { fontFamily: 'Fraunces', fontWeight: 700, fontSize: 78, color: '#ffffff', lineHeight: 1.1, marginTop: 8 }, rest),
-      h('div', { fontFamily: 'Fraunces', fontStyle: 'italic', fontSize: 38, color: '#f3dccd', marginTop: 26 }, 'easy, cozy & budget-friendly · Cozy Nest'),
+      h('div', { fontFamily: 'Fraunces', fontStyle: 'italic', fontSize: 38, color: '#f3dccd', marginTop: 26 }, 'easy, cozy & budget-friendly · Roomlet'),
     ),
   );
 }

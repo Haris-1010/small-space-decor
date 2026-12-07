@@ -2,12 +2,13 @@
 import settings from '../content/settings.json';
 import { CATEGORIES } from '../categories';
 const year = new Date().getFullYear();
-const [first, ...rest] = settings.siteName.split(' ');
+const words = settings.siteName.split(' ');
+const [first, ...rest] = words.length > 1 ? words : [settings.siteName.slice(0, 4), settings.siteName.slice(4)];
 ---
 <footer class="site-footer">
   <div class="container cols">
     <div>
-      <a href="/" class="logo">{first}{rest.length > 0 && <em> {rest.join(' ')}</em>}</a>
+      <a href="/" class="logo">{first}{rest.length > 0 && <em>{words.length > 1 ? ' ' : ''}{rest.join(' ')}</em>}</a>
       <p style="margin: 14px 0 0; max-width: 380px;">{settings.tagline}. Real-life ideas for apartments, studios and small homes — styled on a budget.</p>
     </div>
     <div>

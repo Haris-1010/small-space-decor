@@ -17,7 +17,7 @@ interface Props {
 
 const { title, description, image, type = 'website', publishedDate, updatedDate, author, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const fullTitle = title === settings.siteName ? title : `${title} | ${settings.siteName}`;
+const fullTitle = title.includes(settings.siteName) ? title : `${title} | ${settings.siteName}`;
 const ogImage = image ? (image.startsWith('http') ? image : new URL(image, Astro.site).href) : new URL('/og-default.png', Astro.site).href;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 
