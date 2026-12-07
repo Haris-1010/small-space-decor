@@ -1,0 +1,20 @@
+# Rebuilds the site once a day so posts scheduled with a future
+# "Published date" in the admin portal go live on their day.
+name: Daily publish
+on:
+  schedule:
+    - cron: '0 1 * * *'   # 01:00 UTC = 6:00 AM Pakistan time
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger Netlify rebuild
+        run: |
+          git config user.name "roomlet-bot"
+          git config user.email "roomlet-bot@users.noreply.github.com"
+          git commit --allow-empty -m "Daily rebuild for scheduled posts"
+          git push

@@ -41,7 +41,7 @@ export default config({
           options: CATEGORIES.map((c) => ({ label: c.name, value: c.slug })),
           defaultValue: CATEGORIES[0].slug,
         }),
-        publishedDate: fields.date({ label: 'Published date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
+        publishedDate: fields.date({ label: 'Published date', description: 'Pick a future date to schedule the post. It goes live automatically on that day.', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
         updatedDate: fields.date({ label: 'Updated date (optional)' }),
         author: fields.text({ label: 'Author', defaultValue: 'Roomlet Team' }),
         coverImage: fields.image({

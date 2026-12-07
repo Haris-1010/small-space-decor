@@ -1,7 +1,9 @@
 import { getCollection } from 'astro:content';
 
 export async function getPublishedPosts() {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  // A post with a future publishedDate stays hidden until that day; the daily rebuild publishes it.
+  const now = Date.now();
+  const posts = await getCollection('posts', ({ data }) => !data.draft && data.publishedDate.valueOf() <= now);
   return posts.sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf());
 }
 
