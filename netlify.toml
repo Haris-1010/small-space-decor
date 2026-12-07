@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Let pin images be loaded cross-origin (used when uploading pins to Pinterest)
+[[headers]]
+  for = "/images/pins/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
